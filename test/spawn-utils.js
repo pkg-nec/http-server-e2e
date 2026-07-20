@@ -33,10 +33,10 @@ async function spawnServer(args = [], cwd = process.cwd()) {
 
   return new Promise((resolve, reject) => {
 
-    const child = spawn('npx', ['--no-install', 'http-server', ...finalArgs], {
+    const binPath = require.resolve('@pkg-nec/http-server/bin/http-server');
+    const child = spawn(process.execPath, [binPath, ...finalArgs], {
       cwd,
-      shell: true,
-      detached: true,
+      detached: process.platform !== 'win32',
       env: {...process.env, FORCE_COLOR: '0', NODE_OPTIONS: '--no-warnings'}
     });
 
