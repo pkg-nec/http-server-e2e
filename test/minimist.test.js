@@ -33,7 +33,7 @@ tap.test('minimist: parses --tls alias correctly', async (t) => {
   // We expect this to immediately fail looking for cert.pem, proving it translated to SSL logic.
   // We don't use spawnServer because spawnServer waits for "Available on:" which will never happen.
   const port = await getFreePort();
-  const binPath = path.join(__dirname, '..', 'node_modules', '.bin', 'http-server');
+  const binPath = require.resolve('@pkg-nec/http-server/bin/http-server');
   
   await new Promise((resolve) => {
     exec(`node ${binPath} -p ${port} --tls`, { cwd: __dirname }, (error, stdout, stderr) => {
